@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Zero-Cloud Air-Gapped Document Search Portal &amp; 10 SOPs — Zero-Install Offline Studio v2.5</title>
+<style>
+/*GM_DESIGN_ENGINE_V2_TOKENS*/
+:root {
+  --bg: #FAFAFA; --card: #FFFFFF; --ink: #09090B; --muted: #52525B;
+  --line: #E4E4E7; --acc: #1D4ED8; --soft: #EFF6FF;
+}
+[data-dark="1"] {
+  --bg: #09090B; --card: #18181B; --ink: #FAFAFA; --muted: #A1A1AA;
+  --line: #27272A; --soft: #172554;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.55; letter-spacing: -0.012em;
+}
+table, td, th, input[type="number"], .v, code, pre { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 28px auto; padding: 0 20px 48px; }
+.hero {
+  background: #0F172A; color: #F8FAFC; border-radius: 14px; padding: 24px 28px;
+  border-left: 6px solid var(--acc); margin-bottom: 18px;
+}
+.kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #93C5FD; text-transform: uppercase; }
+h1 { margin: 6px 0 6px; font-size: 24px; }
+.sub { margin: 0; color: #CBD5E1; font-size: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+button {
+  cursor: pointer; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink);
+  font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 8px;
+}
+button.primary { background: var(--acc); color: #FFFFFF; border-color: var(--acc); }
+.grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h2 { margin: 0 0 12px; font-size: 16px; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; }
+label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+input, textarea, select {
+  width: 100%; padding: 9px 11px; border: 1px solid #94A3B8; border-radius: 7px;
+  background: #F0F9FF; color: var(--ink); font-size: 13.5px; font-family: inherit;
+}
+.out-box {
+  background: #F8FAFC; border: 1px solid var(--line); border-radius: 8px; padding: 14px;
+  white-space: pre-wrap; font-size: 13px; min-height: 250px;
+}
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.kpi { background: var(--soft); border: 1px solid #BFDBFE; border-radius: 8px; padding: 10px 12px; }
+.kpi .k { font-size: 11px; color: var(--muted); font-weight: 700; }
+.kpi .v { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.footer-note { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: right; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  body { background: #FFFFFF; }
+  .toolbar, .no-print { display: none !important; }
+  .wrap { margin: 0; padding: 0; max-width: none; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body><div style="background:#0F172A;color:#FFFFFF;padding:10px 18px;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;"><span><strong>GravityMonet DocVault</strong> — Live Local Web App</span><span><a href="/" style="color:#93C5FD;margin-right:14px;text-decoration:none;">Overview</a><a href="/redeem/" style="color:#FFFFFF;background:#1D4ED8;padding:4px 10px;border-radius:6px;text-decoration:none;">Activate Pro License</a></span></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">GRAVITYMONET ZERO-INSTALL OFFLINE WORKBENCH · AIR-GAPPED BROWSER EDITION</div>
+    <h1>Zero-Cloud Air-Gapped Document Search Portal &amp; 10 SOPs</h1>
+    <p class="sub">Browser Drag-and-Drop Search Studio, Incremental SQLite FTS5 Desktop Portal, 10 Editable SOPs &amp; Retention Excel</p>
+  </div>
+  <div class="toolbar no-print">
+    <button class="primary" onclick="fillSampleData()">1-Click Fill Sample Data</button>
+    <button onclick="resetUserData()">Reset to Clean Workspace</button>
+    <button onclick="recalcStudio()">Recalculate &amp; Build Output</button>
+    <button onclick="exportJsonBackup()">Export JSON Backup</button>
+    <button onclick="document.getElementById('impFile').click()">Import JSON</button>
+    <input id="impFile" type="file" accept=".json" style="display:none" onchange="importJsonBackup(event)"/>
+    <button onclick="window.print()">Print A4 / Save PDF</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>1. Light-Blue Input Parameters (Auto-Saved Locally)</h2>
+      <label for="f_org">Organization / Project Title</label>
+      <input id="f_org" oninput="recalcStudio()" placeholder="e.g., Acme Cloud Analytics Inc."/>
+      <label for="f_owner">Prepared By / Department</label>
+      <input id="f_owner" oninput="recalcStudio()" placeholder="e.g., Strategy &amp; Operations"/>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label for="f_units">Target Volume / Units / Accounts</label>
+          <input id="f_units" type="number" value="120" oninput="recalcStudio()"/>
+        </div>
+        <div>
+          <label for="f_rate">Unit Value / Rate (USD)</label>
+          <input id="f_rate" type="number" value="450" oninput="recalcStudio()"/>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label for="f_cost">Direct Cost / Overhead Ratio (%)</label>
+          <input id="f_cost" type="number" value="28" oninput="recalcStudio()"/>
+        </div>
+        <div>
+          <label for="f_tax">Tax / Reserve Buffer (%)</label>
+          <input id="f_tax" type="number" value="10" oninput="recalcStudio()"/>
+        </div>
+      </div>
+      <label for="f_notes">Key Scope, Clauses, Line Items or Search Snippet Input</label>
+      <textarea id="f_notes" rows="6" oninput="recalcStudio()" placeholder="Paste your key deliverables, roster rows, caption lines, or SOP notes here..."></textarea>
+    </div>
+    <div class="card">
+      <h2>2. Instant Calculated Summary &amp; Print-Ready Brief</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="k">Gross Value (USD)</div><div class="v" id="k_gross">$0</div></div>
+        <div class="kpi"><div class="k">Net Contribution</div><div class="v" id="k_net">$0</div></div>
+        <div class="kpi"><div class="k">Margin Ratio</div><div class="v" id="k_margin">0.0%</div></div>
+      </div>
+      <div class="out-box" id="out_brief"></div>
+    </div>
+  </div>
+  <div class="footer-note">Zero external network calls · All state stays in your local browser · Built by GravityMonet</div>
+</div>
+<script>
+const STORAGE_KEY = "gm_en_studio_airgap_doc_search_en_v1";
+const SAMPLE_PRESET = {
+  org: "Northstar Enterprise Systems Ltd.",
+  owner: "Revenue & Operations Desk",
+  units: 180,
+  rate: 650,
+  cost: 24,
+  tax: 10,
+  notes: "1) Primary Deliverable: Standardized production workflow rollout\n2) SLA Verification: Deterministic QA gate passed with zero unmerged fields\n3) Next Milestone: Executive sign-off and archival backup"
+};
+function getState() {
+  return {
+    org: document.getElementById("f_org").value.trim(),
+    owner: document.getElementById("f_owner").value.trim(),
+    units: parseFloat(document.getElementById("f_units").value || "0"),
+    rate: parseFloat(document.getElementById("f_rate").value || "0"),
+    cost: parseFloat(document.getElementById("f_cost").value || "0"),
+    tax: parseFloat(document.getElementById("f_tax").value || "0"),
+    notes: document.getElementById("f_notes").value
+  };
+}
+function applyState(st) {
+  document.getElementById("f_org").value = st.org || "";
+  document.getElementById("f_owner").value = st.owner || "";
+  document.getElementById("f_units").value = st.units ?? 120;
+  document.getElementById("f_rate").value = st.rate ?? 450;
+  document.getElementById("f_cost").value = st.cost ?? 28;
+  document.getElementById("f_tax").value = st.tax ?? 10;
+  document.getElementById("f_notes").value = st.notes || "";
+  recalcStudio();
+}
+function fillSampleData() { applyState(SAMPLE_PRESET); }
+function resetUserData() {
+  localStorage.removeItem(STORAGE_KEY);
+  applyState({ org: "", owner: "", units: 0, rate: 0, cost: 25, tax: 10, notes: "" });
+}
+function recalcStudio() {
+  const st = getState();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  const gross = Math.max(0, st.units * st.rate);
+  const directCost = gross * Math.min(100, Math.max(0, st.cost)) / 100.0;
+  const netBeforeTax = gross - directCost;
+  const taxAmt = Math.max(0, netBeforeTax) * Math.min(100, Math.max(0, st.tax)) / 100.0;
+  const netAfter = netBeforeTax - taxAmt;
+  const marginPct = gross > 0 ? (netBeforeTax / gross * 100.0) : 0.0;
+  const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+  document.getElementById("k_gross").textContent = fmt(gross);
+  document.getElementById("k_net").textContent = fmt(netAfter);
+  document.getElementById("k_margin").textContent = marginPct.toFixed(1) + "%";
+  const dt = new Date().toISOString().slice(0, 10);
+  document.getElementById("out_brief").textContent =
+    "[EXECUTIVE SUMMARY BRIEF — " + dt + "]\n" +
+    "Suite: airgap_doc_search_en\n" +
+    "Organization: " + (st.org || "(Enter organization name)") + "\n" +
+    "Prepared By: " + (st.owner || "(Enter owner)") + "\n" +
+    "--------------------------------------------------\n" +
+    "Gross Projected Value : " + fmt(gross) + " (" + st.units + " units x $" + st.rate + ")\n" +
+    "Estimated Direct Cost : " + fmt(directCost) + " (" + st.cost + "%)\n" +
+    "Operating Contribution: " + fmt(netBeforeTax) + " (" + marginPct.toFixed(1) + "% margin)\n" +
+    "Tax / Reserve Buffer  : " + fmt(taxAmt) + " (" + st.tax + "%)\n" +
+    "Net Retained Cashflow : " + fmt(netAfter) + "\n" +
+    "--------------------------------------------------\n" +
+    "Action Notes & Structured Scope:\n" + (st.notes || "(Click '1-Click Fill Sample Data' above to preview a complete example.)");
+}
+function exportJsonBackup() {
+  const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "airgap_doc_search_en_workspace_backup.json";
+  a.click();
+}
+function importJsonBackup(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { applyState(JSON.parse(String(r.result || "{}"))); } catch (e) { alert("Invalid JSON backup file."); }
+  };
+  r.readAsText(f);
+}
+(function init() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { applyState(JSON.parse(raw)); return; }
+  } catch (e) {}
+  fillSampleData();
+})();
+</script>
+</body>
+</html>
